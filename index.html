@@ -29,6 +29,8 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 .paper{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;width:100%;font:700 1.3rem/1.4 Gaegu,cursive;border:2px solid var(--btn);box-shadow:0 6px 0 var(--soft);animation:muncul .45s}
 .paper::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);border-radius:3px}
 .letter{text-align:left;white-space:pre-line;min-height:250px;padding-top:24px}
+.letter .rest{visibility:hidden}
+.sticky{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3}
 @keyframes muncul{from{opacity:0;transform:translateY(24px) scale(.88)}}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:15px;height:15px;border-radius:50%;background:var(--soft);border:2px solid var(--btn);transition:.3s}
@@ -374,16 +376,23 @@ function matchGame(){
 }
 
 function letter(){
-  app.innerHTML = `<h1>A letter for ${NAME}</h1><div class="paper letter" id="txt"></div><button id="next">Skip</button>`;
+  app.innerHTML = `<h1>A letter for ${NAME}</h1>
+  <div class="paper letter"><span id="typed"></span><span class="rest" id="rest"></span></div>
+  <button id="next" class="sticky">Skip</button>`;
   const chars = Array.from(LETTER);
+  const typed = el("typed"), rest = el("rest");
   let i = 0;
+  rest.textContent = LETTER;
   const t = setInterval(() => {
-    el("txt").textContent += chars[i++];
+    i++;
+    typed.textContent = chars.slice(0, i).join("");
+    rest.textContent = chars.slice(i).join("");
     if(i >= chars.length) finish();
   }, 40);
   function finish(){
     clearInterval(t);
-    el("txt").textContent = LETTER;
+    typed.textContent = LETTER;
+    rest.textContent = "";
     el("next").textContent = "Continue";
     el("next").onclick = ask;
   }
@@ -394,7 +403,7 @@ function ask(){
   const nudges = ["Are you sure? A flower just wilted","Think about it again?","Did you misclick? It must be a misclick","I’ll buy you ice cream!","The flowers are starting to cry...","Okay, the button gave up"];
   let k = 0;
   app.innerHTML = `<div class="hero"><div>${bloom(5)}</div><div>${bloom(0)}</div><div>${bloom(1)}</div></div>
-  <h1 style="font-size:2.7rem">Will you be my girlfriend?</h1>
+  <h1 style="font-size:2.7rem">Will you be my girlfriend</h1>
   <p id="nudge" aria-live="polite">The flowers are waiting for your answer.</p>
   <div class="row"><button id="yes">Yes</button><button id="no" style="background:var(--card);color:var(--ink);border:2px solid var(--btn)">No</button></div>`;
   const yes = el("yes"), no = el("no");
@@ -420,8 +429,8 @@ function bouquet(){
 function accept(){
   app.innerHTML = `${bouquet()}<h1>Yay! Thank you, ${NAME}!</h1>
   <p>This little bouquet is for you.</p>
-  <p>One last step: tell me on Telegram. The message is already written.</p>
-  <a class="btn" href="${TELE}" target="_blank" rel="noopener">Send my answer to @moassivee</a>`;
+  <p>One last step: tell me your answer on Telegram.</p>
+  <a class="btn" href="${TELE}" target="_blank" rel="noopener">Send the answer on Telegram</a>`;
   for(let i=0;i<36;i++){
     const h = document.createElement("span");
     h.className = "rain";
