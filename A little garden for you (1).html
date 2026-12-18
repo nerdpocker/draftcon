@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>A little garden for you</title>
+<meta name="claude:search" content="Cute interactive love-confession page with a pastel flower garden theme. The visitor arranges bouquets to order in a small memory game, unlocking 10 reasons, then reads a letter and answers a question via Telegram.">
+<link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#ffd3e6;--bg2:#fff4f9;--lav:#e3d2ff;--ink:#5a2342;--card:#fff;--btn:#d93b86;--on:#fff;--soft:#ff6fae33;--tape:#ffd166cc;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#2a1030;--bg2:#4a1d4e;--lav:#3b2a7a;--ink:#ffe6f2;--card:#3c1840;--btn:#ff8cc0;--on:#3a0d2a;--soft:#ff8cc044;--tape:#ffd16699;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#2a1030;--bg2:#4a1d4e;--lav:#3b2a7a;--ink:#ffe6f2;--card:#3c1840;--btn:#ff8cc0;--on:#3a0d2a;--soft:#ff8cc044;--tape:#ffd16699;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;max-width:440px;margin:auto}
+h1{font:700 2.2rem/1.1 Gaegu,cursive;text-shadow:3px 3px 0 var(--soft)}
+button,a.btn{font:700 1.05rem Nunito,sans-serif;border:0;border-radius:99px;padding:12px 28px;background:var(--btn);color:var(--on);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 5px 0 #0003}
+button:hover,a.btn:hover{transform:translateY(-2px)}
+button:active,a.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #0003}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.hero{display:flex;align-items:flex-end;gap:2px}
+.hero div{width:92px;animation:goyang 2.6s ease-in-out infinite alternate}
+.hero div:nth-child(2){width:128px;animation-delay:-1s}
+.hero div:nth-child(3){animation-delay:-2s}
+.hero svg{width:100%;display:block}
+@keyframes goyang{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+.paper{position:relative;background:var(--card);color:var(--ink);border-radius:18px;padding:18px 20px;width:100%;font:700 1.3rem/1.4 Gaegu,cursive;border:2px solid var(--btn);box-shadow:0 6px 0 var(--soft);animation:muncul .45s}
+.paper::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);border-radius:3px}
+.letter{text-align:left;white-space:pre-line;min-height:250px;padding-top:24px}
+@keyframes muncul{from{opacity:0;transform:translateY(24px) scale(.88)}}
+.dots{display:flex;gap:6px;justify-content:center}
+.dots i{width:15px;height:15px;border-radius:50%;background:var(--soft);border:2px solid var(--btn);transition:.3s}
+.dots i.on{background:var(--btn);transform:scale(1.2)}
+.slots,.row{display:flex;gap:8px;justify-content:center;align-items:center;flex-wrap:wrap}
+.tray{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;width:100%}
+.row{gap:14px;min-height:110px}
+.slot{width:58px;height:58px;border-radius:50%;background:var(--soft);display:grid;place-items:center;border:2px dashed var(--btn);font:700 1.5rem Gaegu,cursive}
+.slot svg{width:46px;height:46px}
+.slot.ok{background:var(--card);border-style:solid}
+.slot.fade svg{opacity:.55}
+.stage{width:100%;display:grid;place-items:center;padding:8px;background:var(--card);border:2px solid var(--btn);border-radius:28px;box-shadow:0 7px 0 var(--soft)}
+.rbuket{width:min(100%,260px);flex:none}
+.tray button{width:100%;aspect-ratio:1;padding:4px;border-radius:50%;background:var(--card);box-shadow:0 4px 0 var(--soft);border:2px solid var(--soft);display:grid;place-items:center}
+.tray button svg{width:100%;height:100%;pointer-events:none}
+.tray #buka{grid-column:1/-1;justify-self:center;width:auto;height:auto;aspect-ratio:auto;padding:12px 28px;border-radius:99px;background:var(--btn);border:0;box-shadow:0 5px 0 #0003}
+.geleng{animation:geleng .35s}
+@keyframes geleng{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.rain{position:fixed;top:-40px;font-size:1.6rem;animation:turun 3.2s linear forwards;pointer-events:none;z-index:2}
+@keyframes turun{to{transform:translateY(110vh) rotate(360deg)}}
+.buket{width:min(100%,300px);flex:none}
+.mekar{animation:mekar .7s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes mekar{from{transform:scale(0)}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important}}
+</style>
+</head>
+<body>
+<main id="app"></main>
+<script>
+// ===== EDIT HERE =====
+const NAME = "you";
+const REASONS = [
+ "Your smile makes my whole day brighter.",
+ "You’re adorable, especially when you pout.",
+ "You notice the tiniest details.",
+ "Talking to you never gets boring.",
+ "You keep trying even when you’re tired.",
+ "Your laugh is contagious.",
+ "You’re completely yourself, and that’s amazing.",
+ "Around you, I feel calm.",
+ "You make ordinary things fun.",
+ "Because you’re you, and I really like that."
+];
+const LETTER = `Hi ${NAME},
+
+I’m not great at saying this out loud, so I planted it here.
+
+You just collected ${REASONS.length} reasons why I like you. There are plenty more, and I’d love to tell you every one of them in person.
+
+So, there’s one thing I want to ask...`;
+const TELE = "https://t.me/moassivee?text=" + encodeURIComponent("Yes, I’d love to");
+// =====================
+
+const app = document.getElementById("app");
+const el = id => document.getElementById(id);
+const FL = [
+ {n:"pink",c:"#ff9ec7",d:"#d4558b",h:"#ffd9ea",l:"#fff3f8",e:"#ffd1e3"},
+ {n:"yellow",c:"#ffcf2e",d:"#c98300",h:"#fff1a6",l:"#9a6633",e:"#4f2f12"},
+ {n:"purple",c:"#a98bff",d:"#6a42c9",h:"#e2d6ff",l:"#fff3b8",e:"#ffd75e"},
+ {n:"white",c:"#e4d8f3",d:"#b09ac9",h:"#ffffff",l:"#ffe27a",e:"#f2a900"},
+ {n:"coral",c:"#ff7f73",d:"#c4423a",h:"#ffc4ba",l:"#ffe6e1",e:"#ffc0b6"},
+ {n:"blue",c:"#6fb8ff",d:"#2f78c8",h:"#cde6ff",l:"#ffffff",e:"#d3e8ff"}
+];
+const rot = (n, f) => Array.from({length: n}, (_, i) => f(i*360/n)).join("");
+let uid = 0;
+
+function bloom(i){
+  const f = FL[i], u = "g" + (++uid), v = u + "b";
+  const R = a => `transform="rotate(${a} 50 50)"`;
+  const P = `fill="url(#${u})" stroke="${f.d}" stroke-width="1.8" stroke-linejoin="round"`;
+  const C = r => `<circle cx="50" cy="50" r="${r}" fill="url(#${v})" stroke="${f.d}" stroke-width="1.6"/>`;
+  let b;
+  if(i === 0){
+    b = rot(5, a => `<path d="M50 51C30 45 23 22 37 10C42 6 47 9 50 15C53 9 58 6 63 10C77 22 70 45 50 51Z" ${P} ${R(a)}/><path d="M50 40V22" stroke="${f.d}" stroke-width="1.4" stroke-linecap="round" opacity=".35" ${R(a)}/>`) + C(17);
+  } else if(i === 1){
+    b = rot(16, a => `<path d="M50 4C58 12 60 24 50 31C40 24 42 12 50 4Z" fill="#f0a500" stroke="${f.d}" stroke-width="1.2" ${R(a+11)}/>`) + rot(16, a => `<path d="M50 4C58 12 60 24 50 31C40 24 42 12 50 4Z" ${P} ${R(a)}/>`) + C(21) + rot(14, a => `<circle cx="50" cy="33" r="1.3" fill="#3d2410" opacity=".55" ${R(a)}/>`);
+  } else if(i === 2){
+    b = rot(5, a => `<path d="M50 48C34 44 28 26 36 14C42 6 58 6 64 14C72 26 66 44 50 48Z" ${P} ${R(a)}/><ellipse cx="50" cy="40" rx="5" ry="9" fill="${f.d}" opacity=".28" ${R(a)}/><ellipse cx="50" cy="13" rx="6" ry="2.5" fill="#fff" opacity=".5" ${R(a)}/>`) + C(15);
+  } else if(i === 3){
+    b = rot(12, a => `<path d="M50 3C58 3 60 20 50 33C40 20 42 3 50 3Z" ${P} stroke-width="1.4" ${R(a)}/>`) + C(18);
+  } else if(i === 4){
+    b = rot(8, a => `<ellipse cx="50" cy="22" rx="13" ry="19" ${P} ${R(a)}/>`) + rot(6, a => `<ellipse cx="50" cy="30" rx="11" ry="15" ${P} ${R(a+30)}/>`) + rot(5, a => `<ellipse cx="50" cy="38" rx="9" ry="12" ${P} ${R(a+10)}/>`) + C(16);
+  } else {
+    b = rot(5, a => `<circle cx="50" cy="24" r="17" ${P} ${R(a)}/>`) + `<circle cx="50" cy="50" r="30" fill="url(#${u})" stroke="${f.d}" stroke-width=".8"/>` + rot(5, a => `<path d="M50 33V12" stroke="${f.d}" stroke-width="1.4" stroke-linecap="round" opacity=".35" ${R(a+36)}/>`) + C(17);
+  }
+  const fg = i === 1 ? "#fff2d6" : "#4a1d38", hl = i === 1 ? "#5e3a17" : "#fff";
+  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="${u}" cx=".5" cy=".15" r=".95"><stop offset="0" stop-color="${f.h}"/><stop offset="1" stop-color="${f.c}"/></radialGradient><radialGradient id="${v}" cx=".5" cy=".4" r=".7"><stop offset="0" stop-color="${f.l}"/><stop offset="1" stop-color="${f.e}"/></radialGradient></defs>${b}<ellipse cx="43" cy="48" rx="3" ry="3.6" fill="${fg}"/><ellipse cx="57" cy="48" rx="3" ry="3.6" fill="${fg}"/><circle cx="44" cy="46.8" r="1.1" fill="${hl}"/><circle cx="58" cy="46.8" r="1.1" fill="${hl}"/><path d="M45 54Q50 58.5 55 54" stroke="${fg}" stroke-width="2" fill="none" stroke-linecap="round"/><ellipse cx="37.5" cy="54.5" rx="3.8" ry="2.3" fill="#ff6f91" opacity=".5"/><ellipse cx="62.5" cy="54.5" rx="3.8" ry="2.3" fill="#ff6f91" opacity=".5"/></svg>`;
+}
+const BOW = (x,y) => `<path d="M${x} ${y}Q${x-30} ${y-19} ${x-32} ${y+2}Q${x-28} ${y+17} ${x} ${y}Q${x+28} ${y-19} ${x+32} ${y+2}Q${x+28} ${y+17} ${x} ${y}Z" fill="#ff4f8b" stroke="#b81f57" stroke-width="2"/><circle cx="${x}" cy="${y}" r="6" fill="#ff4f8b" stroke="#b81f57" stroke-width="2"/>`;
+
+const LEAVES = [-80,-55,-28,28,55,80].map(a => `<g transform="rotate(${a} 150 150)"><path d="M150 150C139 124 141 100 150 82C159 100 161 124 150 150Z" fill="#4fa57d" stroke="#2f7a58" stroke-width="1.5"/><path d="M150 146V92" stroke="#2f7a58" stroke-width="1.2" opacity=".5"/></g>`).join("");
+const WRAPB = `<ellipse cx="150" cy="150" rx="92" ry="20" fill="#6b4220" stroke="#5e3a17" stroke-width="2.5"/>`;
+const WRAPF = `<path d="M58 150Q150 190 242 150L172 244Q150 252 128 244Z" fill="#ecc189" stroke="#7a4d22" stroke-width="2.5" stroke-linejoin="round"/><path d="M150 170Q196 170 242 150L172 244Q162 249 150 248Z" fill="#d9a15f" stroke="#7a4d22" stroke-width="2.5" stroke-linejoin="round"/><path d="M95 194Q150 214 205 194L202 208Q150 228 98 208Z" fill="#ff4f8b" stroke="#b81f57" stroke-width="2" stroke-linejoin="round"/>${BOW(150,210)}`;
+
+function start(){
+  app.innerHTML = `<div class="hero"><div>${bloom(2)}</div><div>${bloom(0)}</div><div>${bloom(1)}</div></div>
+  <h1>A little garden for ${NAME}</h1>
+  <p>Arrange each bouquet order. Every one you finish unlocks a reason why I like you.</p>
+  <button id="go">Enter the garden</button>`;
+  el("go").onclick = game;
+}
+
+function game(){
+  const total = REASONS.length, N = FL.length;
+  const pos = [[150,45],[100,65],[200,65],[58,98],[150,90],[242,98],[102,120],[198,120],[70,148],[230,148]];
+  let n = 0, order = [], filled = 0, peeking = true, locked = true, tmr = 0;
+  app.innerHTML = `<h1>Arrange the bouquet!</h1>
+  <div class="dots" id="hit" role="img"></div>
+  <div class="paper" id="card" aria-live="polite">Copy the order: same flowers, same sequence.</div>
+  <p id="msg" aria-live="polite" style="min-height:1.6em"></p>
+  <div class="slots" id="slots"></div>
+  <button id="peek" hidden style="padding:6px 18px;font-size:.9rem">Peek at the order again</button>
+  <div class="stage"><svg class="rbuket" viewBox="0 0 300 250" role="img" aria-label="The bouquet you are arranging">${WRAPB}<g id="st">${LEAVES}</g><g>${pos.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="none" stroke-width="2" stroke-dasharray="4 5" opacity=".4" style="stroke:var(--btn)"/>`).join("")}</g><g id="fl"></g>${WRAPF}</svg></div>
+  <div class="tray" id="tray">${FL.map((f,i)=>`<button aria-label="${f.n} flower" data-c="${i}">${bloom(i)}</button>`).join("")}</div>`;
+  function hud(){
+    const h = el("hit");
+    h.setAttribute("aria-label", `${n} of ${total} flowers`);
+    h.innerHTML = Array.from({length: total}, (_, i) => `<i class="${i<n?"on":""}"></i>`).join("");
+  }
+  function render(){
+    const s = el("slots"); if(!s) return;
+    s.innerHTML = order.map((c,i) => `<span class="slot${i<filled?" ok":peeking?" fade":""}">${i<filled||peeking?bloom(c):"?"}</span>`).join("");
+  }
+  function peek(ms){
+    peeking = true; render(); clearTimeout(tmr);
+    tmr = setTimeout(() => { peeking = false; render(); }, ms);
+  }
+  function round(){
+    const len = n < 3 ? 2 : n < 6 ? 3 : 4;
+    order = Array.from({length: len}, () => Math.floor(Math.random()*N));
+    filled = 0; locked = false; peeking = true;
+    el("msg").textContent = `Order ${n+1} of ${total}`;
+    el("peek").hidden = n < 5;
+    render();
+    if(n >= 5) peek(2800);
+  }
+  function done(){
+    locked = true;
+    const p = pos[n % pos.length], x = p[0], y = p[1], c = order[order.length-1];
+    el("st").insertAdjacentHTML("beforeend", `<path d="M150 200L${x} ${y}" stroke="#4fa57d" stroke-width="4" fill="none"/>`);
+    el("fl").insertAdjacentHTML("beforeend", `<g class="mekar" style="transform-origin:${x}px ${y}px">${bloom(c).replace("<svg ", `<svg x="${x-32}" y="${y-32}" width="64" height="64" `)}</g>`);
+    const k = el("card");
+    k.style.animation = "none"; void k.offsetWidth; k.style.animation = "";
+    k.textContent = `${n+1}. ${REASONS[n]}`;
+    n++; hud();
+    if(n >= total){
+      clearTimeout(tmr);
+      el("msg").textContent = "Your bouquet is ready! 💐";
+      el("peek").hidden = true;
+      el("tray").innerHTML = `<button id="buka">Open the letter</button>`;
+      el("buka").onclick = letter;
+    } else {
+      el("msg").textContent = "Lovely! Next order coming up...";
+      setTimeout(round, 1500);
+    }
+  }
+  function pick(c){
+    if(locked) return;
+    if(c === order[filled]){
+      filled++; render();
+      if(filled === order.length) done();
+    } else {
+      filled = 0; render();
+      const s = el("slots");
+      s.classList.remove("geleng"); void s.offsetWidth; s.classList.add("geleng");
+      el("msg").textContent = "Almost! Start the order again.";
+      if(n >= 5) peek(2200);
+    }
+  }
+  el("tray").onclick = e => { const b = e.target.closest("button[data-c]"); if(b) pick(+b.dataset.c); };
+  el("peek").onclick = () => peek(2200);
+  hud(); round();
+}
+
+function letter(){
+  app.innerHTML = `<h1>A letter for ${NAME}</h1><div class="paper letter" id="txt"></div><button id="next">Skip</button>`;
+  const chars = Array.from(LETTER);
+  let i = 0;
+  const t = setInterval(() => {
+    el("txt").textContent += chars[i++];
+    if(i >= chars.length) finish();
+  }, 40);
+  function finish(){
+    clearInterval(t);
+    el("txt").textContent = LETTER;
+    el("next").textContent = "Continue";
+    el("next").onclick = ask;
+  }
+  el("next").onclick = finish;
+}
+
+function ask(){
+  const nudges = ["Are you sure? A flower just wilted","Think about it again?","Did you misclick? It must be a misclick","I’ll buy you ice cream!","The flowers are starting to cry...","Okay, the button gave up"];
+  let k = 0;
+  app.innerHTML = `<div class="hero"><div>${bloom(2)}</div><div>${bloom(0)}</div><div>${bloom(1)}</div></div>
+  <h1 style="font-size:2.7rem">Will you be my girlfriend?</h1>
+  <p id="nudge" aria-live="polite">The flowers are waiting for your answer.</p>
+  <div class="row"><button id="yes">Yes</button><button id="no" style="background:var(--card);color:var(--ink);border:2px solid var(--btn)">No</button></div>`;
+  const yes = el("yes"), no = el("no");
+  yes.onclick = accept;
+  no.onclick = () => {
+    if(k >= nudges.length) return accept();
+    el("nudge").textContent = nudges[k++];
+    yes.style.fontSize = 1.05 + k*.22 + "rem";
+    yes.style.padding = `${12+k*3}px ${28+k*4}px`;
+    no.style.transform = `translate(${(k%2?1:-1)*(16+k*5)}px,${k%3*14-14}px) scale(${1-k*.07})`;
+    if(k >= nudges.length){
+      no.textContent = "Okay, yes!";
+      no.style.cssText = "";
+    }
+  };
+}
+
+function bouquet(){
+  const f = [[150,56,0],[102,92,2],[198,92,1],[66,128,3],[150,118,4],[234,128,5]];
+  return `<svg class="buket" viewBox="0 0 300 250" role="img" aria-label="A colorful bouquet">${WRAPB}<g>${LEAVES}</g>${f.map(p => `<path d="M150 190L${p[0]} ${p[1]}" stroke="#4fa57d" stroke-width="4" fill="none"/>`).join("")}${f.map((p,i) => `<g class="mekar" style="animation-delay:${.3+i*.2}s;transform-origin:${p[0]}px ${p[1]}px">${bloom(p[2]).replace("<svg ", `<svg x="${p[0]-34}" y="${p[1]-34}" width="68" height="68" `)}</g>`).join("")}${WRAPF}</svg>`;
+}
+
+function accept(){
+  app.innerHTML = `${bouquet()}<h1>Yay! Thank you, ${NAME}!</h1>
+  <p>This little bouquet is for you.</p>
+  <p>One last step: tell me on Telegram. The message is already written.</p>
+  <a class="btn" href="${TELE}" target="_blank" rel="noopener">Send my answer to @moassivee</a>`;
+  for(let i=0;i<36;i++){
+    const h = document.createElement("span");
+    h.className = "rain";
+    h.textContent = ["🌸","🌷","💗","🌼"][i%4];
+    h.style.left = Math.random()*95 + "vw";
+    h.style.animationDelay = Math.random()*2 + "s";
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), 5600);
+  }
+}
+start();
+</script>
+</body>
+</html>
