@@ -158,6 +158,10 @@ function bloom(i){
 }
 
 // ===== bouquet wrapping =====
+// tidy dome layout: 1 + 2 + 3 + 2 flowers, all the same size
+const FS = 70;
+const BPOS = [[150,50],[98,82],[202,82],[60,118],[150,108],[240,118],[110,142],[190,142]];
+const BKIND = [0,2,1,3,4,5,1,2];
 const WD = `<defs>
 <linearGradient id="wp" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffc9df"/><stop offset="1" stop-color="#ff86b8"/></linearGradient>
 <linearGradient id="wl" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffafc"/><stop offset="1" stop-color="#ffd6e7"/></linearGradient>
@@ -166,7 +170,8 @@ const WD = `<defs>
 <linearGradient id="lf2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#3d8a52"/><stop offset="1" stop-color="#9adf8c"/></linearGradient></defs>`;
 const LEAVES = [-86,-62,-38,38,62,86].map(a => `<g transform="rotate(${a} 150 150)"><path d="M150 160C135 130 137 100 150 66C163 100 165 130 150 160Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.5"/><path d="M150 156V80" stroke="#2f7a58" stroke-width="1.2" opacity=".45"/></g>`).join("");
 const WRAPB = `${WD}<path d="M28 140Q22 96 64 84Q100 56 150 62Q200 56 236 84Q278 96 272 140L200 200Q150 230 100 200Z" fill="url(#wp)" stroke="#c4467f" stroke-width="2.5" stroke-linejoin="round"/><path d="M60 98Q72 124 70 146M104 76Q112 112 106 160M196 76Q188 112 194 160M240 98Q228 124 230 146" stroke="#c4467f" stroke-width="1.6" fill="none" opacity=".3"/>`;
-const WRAPF = `<g transform="translate(70.0 160.0) rotate(-80) scale(1.05)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(92.0 166.0) rotate(-54) scale(0.85)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(112.0 172.0) rotate(-30) scale(0.62)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(58 158) rotate(-38)"><path d="M0 0Q10 -35.0 5.0 -70" stroke="#2f7a58" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(3.4 -14.0) rotate(-30) scale(0.45)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(3.4 -14.0) rotate(58) scale(0.46)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(5.6 -28.0) rotate(-32) scale(0.44)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(5.6 -28.0) rotate(48) scale(0.46)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(6.6 -42.0) rotate(-48) scale(0.34)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(6.6 -42.0) rotate(42) scale(0.36)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(6.4 -56.0) rotate(-49) scale(0.32)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(6.4 -56.0) rotate(36) scale(0.32)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(5.0 -70.0) rotate(1) scale(0.42)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g></g><g transform="translate(232.0 158.0) rotate(68) scale(0.95)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(212.0 165.0) rotate(40) scale(0.78)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(196.0 170.0) rotate(20) scale(0.60)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(244.0 152.0) rotate(88) scale(0.60)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(222 162) rotate(30)"><path d="M0 0Q-9 -31.0 -4.5 -62" stroke="#2f7a58" stroke-width="2.2" fill="none" stroke-linecap="round"/><g transform="translate(-3.1 -12.4) rotate(-54) scale(0.38)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-3.1 -12.4) rotate(28) scale(0.44)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.0 -24.8) rotate(-45) scale(0.39)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.0 -24.8) rotate(37) scale(0.33)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.9 -37.2) rotate(-46) scale(0.38)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.9 -37.2) rotate(39) scale(0.36)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.8 -49.6) rotate(-43) scale(0.28)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-5.8 -49.6) rotate(42) scale(0.33)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(-4.5 -62.0) rotate(1) scale(0.42)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g></g><g transform="translate(136.0 178.0) rotate(-10) scale(0.50)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf2)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><g transform="translate(164.0 178.0) rotate(12) scale(0.46)"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g><path d="M34 134Q150 214 266 134L180 240Q150 252 120 240Z" fill="url(#wp)" stroke="#c4467f" stroke-width="2.5" stroke-linejoin="round"/>
+const LF = (x, y, a, sc) => `<g transform="translate(${x} ${y}) rotate(${a}) scale(${sc})"><path d="M0 0C-12 -14 -10 -36 0 -52C11 -34 12 -14 0 0Z" fill="url(#lf)" stroke="#2f7a58" stroke-width="1.3" stroke-linejoin="round"/><path d="M0 -3Q1 -24 0 -46" stroke="#1f5a40" stroke-opacity=".45" fill="none"/></g>`;
+const WRAPF = LF(46,150,-68,.85) + LF(72,160,-42,.7) + LF(254,150,68,.85) + LF(228,160,42,.7) + `<path d="M34 134Q150 214 266 134L180 240Q150 252 120 240Z" fill="url(#wp)" stroke="#c4467f" stroke-width="2.5" stroke-linejoin="round"/>
 <path d="M266 134Q208 171 150 176L184 240L180 240Z" fill="#c4467f" opacity=".16"/>
 <path d="M70 148L126 240M104 164L140 243" stroke="#c4467f" stroke-width="1.6" fill="none" opacity=".4"/>
 
@@ -188,15 +193,15 @@ function start(){
 
 function game(){
   const total = TOTAL, N = FL.length;
-  const pos = [[150,45],[100,65],[200,65],[58,98],[150,90],[242,98],[102,120],[198,120],[70,148],[230,148]];
-  let n = 0, order = [], filled = 0, peeking = true, locked = true, tmr = 0;
+  const pos = BPOS;
+  let n = 0, placed = [], order = [], filled = 0, peeking = true, locked = true, tmr = 0;
   app.innerHTML = `<h1>Arrange the bouquet!</h1>
   <div class="dots" id="hit" role="img"></div>
   <div class="paper" id="card" aria-live="polite">Copy the order: same flowers, same sequence.</div>
   <p id="msg" aria-live="polite" style="min-height:1.6em"></p>
   <div class="slots" id="slots"></div>
   <button id="peek" hidden style="padding:6px 18px;font-size:.9rem">Peek at the order again</button>
-  <div class="stage"><svg class="rbuket" viewBox="0 0 300 250" role="img" aria-label="The bouquet you are arranging">${WRAPB}<g id="st">${LEAVES}</g><g>${pos.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="20" fill="none" stroke-width="2" stroke-dasharray="4 5" opacity=".4" style="stroke:var(--btn)"/>`).join("")}</g><g id="fl"></g>${WRAPF}</svg></div>
+  <div class="stage"><svg class="rbuket" viewBox="0 0 300 250" role="img" aria-label="The bouquet you are arranging">${WRAPB}<g id="st">${LEAVES}</g><g>${pos.map(p => `<circle cx="${p[0]}" cy="${p[1]}" r="30" fill="none" stroke-width="2" stroke-dasharray="4 5" opacity=".4" style="stroke:var(--btn)"/>`).join("")}</g><g id="fl"></g>${WRAPF}</svg></div>
   <div class="tray" id="tray">${FL.map((f,i)=>`<button aria-label="${f.n} flower" data-c="${i}">${bloom(i)}</button>`).join("")}</div>`;
   function hud(){
     const h = el("hit");
@@ -214,6 +219,8 @@ function game(){
   function round(){
     const len = n < 3 ? 2 : n < 6 ? 3 : 4;
     order = Array.from({length: len}, () => Math.floor(Math.random()*N));
+    const free = FL.map((_, i) => i).filter(i => !placed.slice(-3).includes(i));
+    order[len-1] = free[Math.floor(Math.random()*free.length)];
     filled = 0; locked = false; peeking = true;
     el("msg").textContent = `Level ${n+1} of ${total}`;
     el("peek").hidden = n < 5;
@@ -224,11 +231,11 @@ function game(){
     locked = true;
     const p = pos[n % pos.length], x = p[0], y = p[1], c = order[order.length-1];
     el("st").insertAdjacentHTML("beforeend", `<path d="M150 200L${x} ${y}" stroke="#4fa57d" stroke-width="4" fill="none"/>`);
-    el("fl").insertAdjacentHTML("beforeend", `<g class="mekar" style="transform-origin:${x}px ${y}px">${bloom(c).replace("<svg ", `<svg x="${x-36}" y="${y-36}" width="72" height="72" `)}</g>`);
+    el("fl").insertAdjacentHTML("beforeend", `<g class="mekar" style="transform-origin:${x}px ${y}px">${bloom(c).replace("<svg ", `<svg x="${x-FS/2}" y="${y-FS/2}" width="${FS}" height="${FS}" `)}</g>`);
     const k = el("card");
     k.style.animation = "none"; void k.offsetWidth; k.style.animation = "";
     k.textContent = `${n+1}. ${REASONS[n]}`;
-    n++; hud();
+    placed.push(c); n++; hud();
     if(n >= ARR){
       clearTimeout(tmr);
       el("msg").textContent = "Your bouquet is ready! 💐";
@@ -259,7 +266,7 @@ function game(){
 }
 
 // ===== levels 7-10: catch + match mini-games =====
-const TOTAL = REASONS.length, ARR = 6;
+const TOTAL = REASONS.length, ARR = REASONS.length - 2;
 const shuf = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(x => x[1]);
 const dotsHTML = k => `<div class="dots" role="img" aria-label="${k} of ${TOTAL} reasons">${Array.from({length: TOTAL}, (_, i) => `<i class="${i<k?"on":""}"></i>`).join("")}</div>`;
 
@@ -322,7 +329,7 @@ function catchGame(){
       if(it.y > H + 24){ if(!it.th){ lives--; flash = .25; hud(); } return false; }
       return true;
     });
-    if(caught >= GOAL){ stop(); return unlock(ARR, "Next game", () => matchGame(0)); }
+    if(caught >= GOAL){ stop(); return unlock(ARR, "Next game", matchGame); }
     if(lives <= 0){
       stop(); draw();
       el("hud").innerHTML = `Oops, the garden got messy! <button id="again" style="margin-left:8px;padding:6px 18px;font-size:.9rem">Try again</button>`;
@@ -333,8 +340,8 @@ function catchGame(){
   hud(); draw(); raf = requestAnimationFrame(frame);
 }
 
-function matchGame(L){
-  const cfg = [{p:3, c:3}, {p:4, c:4}, {p:6, c:4}][L], k = ARR + 1 + L;
+function matchGame(){
+  const cfg = {p:6, c:4}, k = ARR + 1;
   const kinds = shuf([0,1,2,3,4,5]).slice(0, cfg.p), cards = shuf(kinds.concat(kinds));
   app.innerHTML = `<h1>Match the pairs!</h1>${dotsHTML(k)}<p>Level ${k+1} of ${TOTAL}: flip two cards and find the matching flowers.</p>
   <div class="mgrid" style="grid-template-columns:repeat(${cfg.c},1fr)">${cards.map((c, i) => `<button class="mc" data-i="${i}" data-k="${c}" aria-label="Card ${i+1}"><span class="in"><span class="bk">?</span><span class="fr">${bloom(c)}</span></span></button>`).join("")}</div>`;
@@ -347,7 +354,7 @@ function matchGame(L){
     const a = first; first = null;
     if(a.dataset.k === b.dataset.k){
       a.classList.add("ok"); b.classList.add("ok");
-      if(++found === cfg.p) setTimeout(() => unlock(k, L < 2 ? "Next level" : "Open the letter", L < 2 ? () => matchGame(L+1) : letter), 900);
+      if(++found === cfg.p) setTimeout(() => unlock(k, "Open the letter", letter), 900);
     } else {
       lock = true;
       setTimeout(() => { a.classList.remove("up"); b.classList.remove("up"); lock = false; }, 800);
@@ -395,8 +402,8 @@ function ask(){
 }
 
 function bouquet(){
-  const f = [[150,62,0],[96,96,2],[204,96,1],[60,132,3],[150,114,4],[240,132,5]];
-  return `<svg class="buket" viewBox="0 0 300 250" role="img" aria-label="A colorful bouquet">${WRAPB}<g>${LEAVES}</g>${f.map(p => `<path d="M150 190L${p[0]} ${p[1]}" stroke="#4fa57d" stroke-width="4" fill="none"/>`).join("")}${f.map((p,i) => `<g class="mekar" style="animation-delay:${.3+i*.2}s;transform-origin:${p[0]}px ${p[1]}px">${bloom(p[2]).replace("<svg ", `<svg x="${p[0]-44}" y="${p[1]-44}" width="88" height="88" `)}</g>`).join("")}${WRAPF}</svg>`;
+  const f = BPOS.map((p, i) => [p[0], p[1], BKIND[i]]);
+  return `<svg class="buket" viewBox="0 0 300 250" role="img" aria-label="A colorful bouquet">${WRAPB}<g>${LEAVES}</g>${f.map(p => `<path d="M150 190L${p[0]} ${p[1]}" stroke="#4fa57d" stroke-width="4" fill="none"/>`).join("")}${f.map((p,i) => `<g class="mekar" style="animation-delay:${.3+i*.15}s;transform-origin:${p[0]}px ${p[1]}px">${bloom(p[2]).replace("<svg ", `<svg x="${p[0]-FS/2}" y="${p[1]-FS/2}" width="${FS}" height="${FS}" `)}</g>`).join("")}${WRAPF}</svg>`;
 }
 
 function accept(){
