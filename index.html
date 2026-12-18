@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A little garden for you</title>
+<title>A little confession for you</title>
 <meta name="claude:search" content="Cute interactive love-confession page with a pastel flower garden theme. The visitor plays 10 small levels (arrange bouquets, catch falling flowers, match pairs), unlocking 10 reasons, then reads a letter and answers a question via Telegram.">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -69,27 +69,38 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 <main id="app"></main>
 <script>
 // ===== EDIT HERE =====
-const NAME = "you";
+const NAME = "Kith";
 const REASONS = [
- "Your smile makes my whole day brighter.",
- "You’re adorable, especially when you pout.",
- "You notice the tiniest details.",
- "Talking to you never gets boring.",
- "You keep trying even when you’re tired.",
- "Your laugh is contagious.",
- "You’re completely yourself, and that’s amazing.",
- "Around you, I feel calm.",
- "You make ordinary things fun.",
- "Because you’re you, and I really like that."
+ "You always make time for me, even on your busiest days.",
+ "You always make me feel safe, so i can tell you everything that's on my mind without having to be afraid of being judged.",
+ "You're always excited to talk to me, even when we're talking about the most random things.",
+ "You're reallyyyy kind to everyone, especially to me, and that's one of the things i adore about you.",
+ "You're cute, especially when you're mad. WKWKWKWK.",
+ "You always make me feel so loved in everything you do.",
+ "You're DROP DEAD GORGEOUS.",
+ "You always laugh at all my jokes, even the silly ones.",
+ "You always appreciate everything i do for you, even the little things",
+ "Because you are you. I love every piece of you. I love you so much, Kith."
 ];
 const LETTER = `Hi ${NAME},
 
-I’m not great at saying this out loud, so I planted it here.
+I'm not really good with words, so i'm sorry if some of this sounds a little weird WKWKWK.
 
-You just collected ${REASONS.length} reasons why I like you. There are plenty more, and I’d love to tell you every one of them in person.
+You just collected 10 reasons why i love you, and you're really good at it. Now, i wanna say something to you too.
 
-So, there’s one thing I want to ask...`;
-const TELE = "https://t.me/moassivee?text=" + encodeURIComponent("Yes, I’d love to");
+So, we've been together for around four months now, right? And honestly, i never expected us to come this far. I'm really happy that we've made it this far together, and i'm always happy whenever i get to talk to you. You're one of the biggest blessings in my life, kith. You're truly like a wish that came true. I'm so grateful to have you in my life, and i always will be.
+
+Thank you for always being there for me, even on the days when i'm not at my best, even when everything feels so heavy. Thank you for always supporting everything i do and for always being proud of me. It really means a lot to me. You know, ever since you came into my life, everything has become so much brighter than before. Your presence means so much to me, and that's why i'll never get tired of saying how grateful i am to have you.
+
+Thank you for your patience and for all the kindness you've given me. You're the kindest and prettiest person i've ever met.
+
+I've been waiting for the right time to say this, and i think now is the time.
+
+Kith, i want to be the one who gets to accompany you through everything. Someone you can tell everything to, someone who will always listen to you, someone who adores and loves you so much, and someone who will always be there for you, through the good days and the not so good ones.
+
+And for the last, i wanna ask you something...`;
+ 
+const TELE = "https://t.me/Smonder";
 // =====================
 
 const app = document.getElementById("app");
