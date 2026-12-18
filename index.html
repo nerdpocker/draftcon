@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>A little confession for you</title>
+<title>A liitle garden game</title>
 <meta name="claude:search" content="Cute interactive love-confession page with a pastel flower garden theme. The visitor plays 10 small levels (arrange bouquets, catch falling flowers, match pairs), unlocking 10 reasons, then reads a letter and answers a question via Telegram.">
 <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
 <style>
@@ -14,7 +14,7 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%}
 body{background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;text-align:center;overflow-x:hidden}
-main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;max-width:440px;margin:auto}
+main{position:relative;z-index:1;min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:22px;max-width:440px;margin:auto;padding-bottom:90px}
 h1{font:700 2.2rem/1.1 Gaegu,cursive;text-shadow:3px 3px 0 var(--soft)}
 button,a.btn{font:700 1.05rem Nunito,sans-serif;border:0;border-radius:99px;padding:12px 28px;background:var(--btn);color:var(--on);cursor:pointer;text-decoration:none;transition:transform .2s,box-shadow .2s;box-shadow:0 5px 0 #0003}
 button:hover,a.btn:hover{transform:translateY(-2px)}
@@ -30,7 +30,7 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--ink);outline-offset
 .paper::before{content:"";position:absolute;top:-11px;left:50%;width:74px;height:20px;transform:translateX(-50%) rotate(-3deg);background:var(--tape);border-radius:3px}
 .letter{text-align:left;white-space:pre-line;min-height:250px;padding-top:24px}
 .letter .rest{visibility:hidden}
-.sticky{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:3}
+.sticky{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));z-index:3}
 @keyframes muncul{from{opacity:0;transform:translateY(24px) scale(.88)}}
 .dots{display:flex;gap:6px;justify-content:center}
 .dots i{width:15px;height:15px;border-radius:50%;background:var(--soft);border:2px solid var(--btn);transition:.3s}
@@ -81,7 +81,7 @@ const REASONS = [
  "You always make me feel so loved in everything you do.",
  "You're DROP DEAD GORGEOUS.",
  "You always laugh at all my jokes, even the silly ones.",
- "You always appreciate everything i do for you, even the little things",
+ "You always appreciate everything i do for you, even the little things.",
  "Because you are you. I love every piece of you. I love you so much, Kith."
 ];
 const LETTER = `Hi ${NAME},
@@ -198,7 +198,7 @@ const WRAPF = LF(46,150,-68,.85) + LF(72,160,-42,.7) + LF(254,150,68,.85) + LF(2
 
 function start(){
   app.innerHTML = `<div class="hero"><div>${bloom(5)}</div><div>${bloom(0)}</div><div>${bloom(1)}</div></div>
-  <h1>A little garden for ${NAME}</h1>
+  <h1>A little garden</h1>
   <p>Play 10 little levels: arrange bouquets, catch flowers and match pairs. Every level unlocks a reason why I like you.</p>
   <button id="go">Enter the garden</button>`;
   el("go").onclick = game;
@@ -251,7 +251,7 @@ function game(){
     placed.push(c); n++; hud();
     if(n >= ARR){
       clearTimeout(tmr);
-      el("msg").textContent = "Your bouquet is ready! 💐";
+      el("msg").textContent = "Your bouquet is ready!";
       el("peek").hidden = true;
       el("tray").innerHTML = `<button id="buka">Next game</button>`;
       el("buka").onclick = catchGame;
@@ -403,7 +403,7 @@ function ask(){
   const nudges = ["Are you sure? A flower just wilted","Think about it again?","Did you misclick? It must be a misclick","I’ll buy you ice cream!","The flowers are starting to cry...","Okay, the button gave up"];
   let k = 0;
   app.innerHTML = `<div class="hero"><div>${bloom(5)}</div><div>${bloom(0)}</div><div>${bloom(1)}</div></div>
-  <h1 style="font-size:2.7rem">Will you be my girlfriend</h1>
+  <h1 style="font-size:2.7rem">Will you be my girlfriend?</h1>
   <p id="nudge" aria-live="polite">The flowers are waiting for your answer.</p>
   <div class="row"><button id="yes">Yes</button><button id="no" style="background:var(--card);color:var(--ink);border:2px solid var(--btn)">No</button></div>`;
   const yes = el("yes"), no = el("no");
@@ -429,8 +429,8 @@ function bouquet(){
 function accept(){
   app.innerHTML = `${bouquet()}<h1>Yay! Thank you, ${NAME}!</h1>
   <p>This little bouquet is for you.</p>
-  <p>One last step: tell me your answer on Telegram.</p>
-  <a class="btn" href="${TELE}" target="_blank" rel="noopener">Send the answer on Telegram</a>`;
+  <p>One last step: tell me on Telegram.</p>
+  <a class="btn" href="${TELE}" target="_blank" rel="noopener">Send the answer nowr</a>`;
   for(let i=0;i<36;i++){
     const h = document.createElement("span");
     h.className = "rain";
